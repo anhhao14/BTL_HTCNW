@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tài khoản của tôi - ShopBag</title>
+  <link rel="stylesheet" href="../css/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+
+<body>
+  <header class="header">
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
+      <div class="container">
+        <a class="navbar-brand" href="index.html"><img src="../img/logo.png" alt="Logo"></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+          aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="index.html">Trang chủ</a></li>
+            <li class="nav-item"><a class="nav-link" href="products.html">Sản phẩm</a></li>
+            <li class="nav-item"><a class="nav-link" href="news.html">Tin tức</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">Giới thiệu</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Liên hệ</a></li>
+          </ul>
+          <form id="searchForm" class="d-flex me-lg-2 mb-2 mb-lg-0">
+            <input id="searchInput" class="form-control" type="search" placeholder="Tìm kiếm...">
+            <button class="btn btn-outline-secondary" type="submit">Tìm</button>
+          </form>
+          <div id="user-actions" class="d-flex align-items-center">
+            <a href="login.html" class="btn btn-outline-primary me-2">Đăng nhập</a>
+            <a href="cart.html" class="btn btn-primary">Giỏ hàng (<span id="cartCount">0</span>)</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container py-5">
+    <div class="row">
+      <div class="col-12 text-center mb-5">
+        <h1 class="display-4">Tài khoản của tôi</h1>
+        <p class="lead">Quản lý thông tin cá nhân và xem lịch sử mua hàng của bạn.</p>
+      </div>
+    </div>
+
+    <div class="row g-5">
+      <!-- Cột thông tin cá nhân -->
+      <div class="col-md-4">
+        <div class="card shadow-sm">
+          <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Thông tin cá nhân</h4>
+          </div>
+          <div id="userInfo" class="card-body">
+            <!-- Thông tin người dùng sẽ được chèn vào đây -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Cột lịch sử đơn hàng -->
+      <div class="col-md-8">
+        <h2 class="mb-4">Lịch sử đơn hàng</h2>
+        <div id="orderHistory" class="accordion">
+          <!-- Lịch sử đơn hàng sẽ được chèn vào đây -->
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2025 ShopBag - BTL_WEB_TranTrongAnhHao</p>
+    </div>
+  </footer>
+
+  <script src="../js/jquery.min.js"></script>
+  <script src="../js/bootstrap.bundle.min.js"></script>
+  <script src="../js/data.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // --- BẢO VỆ ROUTE & SETUP HEADER ---
+      const loggedInUser = JSON.parse(sessionStorage.getItem('loggedInUser'));
+      if (!loggedInUser) {
+        alert('Vui lòng đăng nhập để xem trang này.');
+        window.location.href = 'login.html';
+        return; // Dừng thực thi script nếu chưa đăng nhập
+      }
+
+      function setupHeader() {
+        const userActions = document.getElementById('user-actions');
+        userActions.innerHTML = `
+          <div class="dropdown">
+            <a href="#" class="btn btn-outline-primary dropdown-toggle me-2" role="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+              Chào, ${loggedInUser.fullname.split(' ').pop()}
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="userDropdown">
+              <li><a class="dropdown-item" href="account.html">Tài khoản của tôi</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="#" id="logoutBtn">Đăng xuất</a></li>
+            </ul>
+          </div>
+          <a href="cart.html" class="btn btn-primary">Giỏ hàng (<span id="cartCount">0</span>)</a>
+        `;
+
+        document.getElementById('logoutBtn').addEventListener('click', function (e) {
+          e.preventDefault();
+          sessionStorage.removeItem('loggedInUser');
+          alert('Bạn đã đăng xuất thành công.');
+          window.location.href = 'index.html';
+        });
+      }
+      setupHeader();
+
+      // --- QUẢN LÝ THÔNG TIN CÁ NHÂN ---
+      const userInfoContainer = document.getElementById('userInfo');
+
+      const renderDisplayView = () => {
+        userInfoContainer.innerHTML = `
+          <p><strong>Họ và tên:</strong> ${loggedInUser.fullname}</p>
+          <p><strong>Email:</strong> ${loggedInUser.email}</p>
+          <p><strong>Số điện thoại:</strong> ${loggedInUser.phone}</p>
+          <button id="editInfoBtn" class="btn btn-secondary mt-3">Chỉnh sửa thông tin</button>
+        `;
+        document.getElementById('editInfoBtn').addEventListener('click', renderEditView);
+      };
+
+      const renderEditView = () => {
+        userInfoContainer.innerHTML = `
+          <form id="editInfoForm" novalidate>
+            <div class="mb-3">
+              <label for="editFullname" class="form-label fw-bold">Họ và tên</label>
+              <input type="text" class="form-control" id="editFullname" value="${loggedInUser.fullname}" required>
+              <div class="invalid-feedback">Vui lòng nhập tên hợp lệ (viết hoa chữ cái đầu).</div>
+            </div>
+            <div class="mb-3">
+              <label for="editEmail" class="form-label fw-bold">Email</label>
+              <input type="email" class="form-control" id="editEmail" value="${loggedInUser.email}" disabled readonly>
+            </div>
+            <div class="mb-3">
+              <label for="editPhone" class="form-label fw-bold">Số điện thoại</label>
+              <input type="tel" class="form-control" id="editPhone" value="${loggedInUser.phone}" required>
+              <div class="invalid-feedback">Vui lòng nhập số điện thoại hợp lệ (10 chữ số).</div>
+            </div>
+            <div class="d-flex justify-content-end">
+              <button type="button" id="cancelEditBtn" class="btn btn-light me-2">Hủy</button>
+              <button type="submit" class="btn btn-primary">Lưu thay đổi</button>
+            </div>
+          </form>
+        `;
+
+        document.getElementById('cancelEditBtn').addEventListener('click', renderDisplayView);
+
+        const editForm = document.getElementById('editInfoForm');
+        editForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          const newFullname = document.getElementById('editFullname').value.trim();
+          const newPhone = document.getElementById('editPhone').value.trim();
+
+          // Giả sử có các hàm validate
+          const isNameValid = /^([A-ZÀ-Ỹ][a-zA-Zà-ỹÀ-Ỹ]*)(\s[A-ZÀ-Ỹ][a-zA-Zà-ỹÀ-Ỹ]*)*$/.test(newFullname);
+          const isPhoneValid = /^0\d{9}$/.test(newPhone);
+
+          if (!isNameValid || !isPhoneValid) {
+            alert('Vui lòng kiểm tra lại thông tin đã nhập.');
+            return;
+          }
+
+          // Cập nhật thông tin
+          let users = JSON.parse(localStorage.getItem('users') || '[]');
+          const userIndex = users.findIndex(user => user.email === loggedInUser.email);
+          if (userIndex !== -1) {
+            users[userIndex].fullname = newFullname;
+            users[userIndex].phone = newPhone;
+            localStorage.setItem('users', JSON.stringify(users));
+
+            sessionStorage.setItem('loggedInUser', JSON.stringify(users[userIndex]));
+            alert('Cập nhật thông tin thành công!');
+            window.location.reload(); // Tải lại trang để cập nhật header và thông tin
+          }
+        });
+      };
+
+      renderDisplayView(); // Hiển thị thông tin ban đầu
+
+      // --- HIỂN THỊ LỊCH SỬ ĐƠN HÀNG ---
+      const orderHistoryContainer = document.getElementById('orderHistory');
+      const allOrders = JSON.parse(localStorage.getItem('orders') || '[]');
+      const allProducts = JSON.parse(localStorage.getItem('products') || '[]');
+      const userOrders = allOrders.filter(order => order.email === loggedInUser.email).reverse(); // Lấy đơn hàng mới nhất lên đầu
+
+      if (userOrders.length === 0) {
+        orderHistoryContainer.innerHTML = '<p>Bạn chưa có đơn hàng nào.</p>';
+      } else {
+        let historyHtml = '';
+        userOrders.forEach(order => {
+          let itemsHtml = '';
+          order.items.forEach(item => {
+            const product = allProducts.find(p => p.id === item.id);
+            if (product) {
+              itemsHtml += `<li class="list-group-item d-flex justify-content-between align-items-center">
+                            ${product.title} (x${item.quantity})
+                            <span>${(product.price * item.quantity).toLocaleString('vi-VN')} VND</span>
+                          </li>`;
+            }
+          });
+
+          historyHtml += `
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="heading-${order.id}">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-${order.id}" aria-expanded="false" aria-controls="collapse-${order.id}">
+                  Đơn hàng #${order.id} - ${new Date(order.date).toLocaleDateString('vi-VN')} - <strong class="ms-2 text-danger">${order.total.toLocaleString('vi-VN')} VND</strong>
+                </button>
+              </h2>
+              <div id="collapse-${order.id}" class="accordion-collapse collapse" aria-labelledby="heading-${order.id}" data-bs-parent="#orderHistory">
+                <div class="accordion-body">
+                  <p><strong>Người nhận:</strong> ${order.recipient}</p>
+                  <p><strong>Địa chỉ:</strong> ${order.address}</p>
+                  <p><strong>Sản phẩm đã đặt:</strong></p>
+                  <ul class="list-group">${itemsHtml}</ul>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+        orderHistoryContainer.innerHTML = historyHtml;
+      }
+    });
+  </script>
+</body>
+</html>

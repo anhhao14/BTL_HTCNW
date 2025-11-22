@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Liên hệ - ShopBag</title>
+  <link rel="stylesheet" href="../css/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+
+<body>
+  <header class="header">
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
+      <div class="container">
+        <a class="navbar-brand" href="index.html"><img src="../img/logo.png" alt="Logo"></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+          aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="index.html">Trang chủ</a></li>
+            <li class="nav-item"><a class="nav-link" href="products.html">Sản phẩm</a></li>
+            <li class="nav-item"><a class="nav-link" href="news.html">Tin tức</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">Giới thiệu</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Liên hệ</a></li>
+          </ul>
+          <form id="searchForm" class="d-flex me-lg-2 mb-2 mb-lg-0">
+            <input id="searchInput" class="form-control" type="search" placeholder="Tìm kiếm...">
+            <button class="btn btn-outline-secondary" type="submit">Tìm</button>
+          </form>
+          <div id="user-actions" class="d-flex align-items-center">
+            <a href="login.html" class="btn btn-outline-primary me-2">Đăng nhập</a>
+            <a href="cart.html" class="btn btn-primary">Giỏ hàng (<span id="cartCount">0</span>)</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container py-5">
+    <div class="row">
+      <div class="col-12 text-center mb-5">
+        <h1 class="display-4">Liên hệ với ShopBag</h1>
+        <p class="lead">Chúng tôi luôn sẵn lòng lắng nghe bạn. Đừng ngần ngại kết nối với chúng tôi!</p>
+      </div>
+    </div>
+
+    <div class="row">
+      <!-- Contact Form -->
+      <div class="col-lg-7 mb-4">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body p-4">
+            <h2 class="h4 mb-4">Gửi tin nhắn cho chúng tôi</h2>
+            <form id="contactForm" novalidate>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="contactName" class="form-label">Họ và tên</label>
+                  <input type="text" class="form-control" id="contactName" placeholder="Ví dụ: Nguyễn Văn A" required>
+                  <div class="invalid-feedback">Vui lòng nhập tên hợp lệ (viết hoa chữ cái đầu).</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="contactPhone" class="form-label">Số điện thoại</label>
+                  <input type="tel" class="form-control" id="contactPhone" placeholder="Ví dụ: 0987654321" required>
+                  <div class="invalid-feedback">Vui lòng nhập số điện thoại hợp lệ (10 chữ số bắt đầu với số 0).</div>
+                </div>
+                <div class="col-12">
+                  <label for="contactEmail" class="form-label">Email</label>
+                  <input type="email" class="form-control" id="contactEmail" placeholder="email@example.com" required>
+                  <div class="invalid-feedback">Vui lòng nhập một địa chỉ email hợp lệ.</div>
+                </div>
+                <div class="col-12">
+                  <label for="contactMessage" class="form-label">Nội dung tin nhắn</label>
+                  <textarea class="form-control" id="contactMessage" rows="5" placeholder="Nội dung bạn muốn gửi..."
+                    required></textarea>
+                  <div class="invalid-feedback">Vui lòng nhập nội dung tin nhắn.</div>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn btn-primary">Gửi tin nhắn</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Information -->
+      <div class="col-lg-5 mb-4">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body p-4">
+            <h2 class="h4 mb-4">Thông tin liên hệ</h2>
+            <div class="mb-3">
+              <p class="mb-1 fw-bold">Địa chỉ:</p>
+              <p class="text-secondary">12 Nguyễn Văn Bảo, Phường Hạnh Thông, Quận Gò Vấp, TP. Hồ Chí Minh</p>
+            </div>
+            <div class="mb-3">
+              <p class="mb-1 fw-bold">Số điện thoại:</p>
+              <p class="text-secondary"><a href="tel:+84987654321" class="text-decoration-none">0987 654 321</a></p>
+            </div>
+            <div class="mb-3">
+              <p class="mb-1 fw-bold">Email:</p>
+              <p class="text-secondary"><a href="mailto:hotro@shopbag.vn"
+                  class="text-decoration-none">hotro@shopbag.vn</a></p>
+            </div>
+            <hr>
+            <p class="mb-1 fw-bold">Giờ làm việc:</p>
+            <p class="text-secondary mb-0">Thứ 2 - Thứ 6: 09:00 - 18:00</p>
+            <p class="text-secondary">Thứ 7: 09:00 - 12:00</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2025 ShopBag - BTL_WEB_TranTrongAnhHao</p>
+    </div>
+  </footer>
+
+  <script src="../js/jquery.min.js"></script>
+  <script src="../js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      function setupHeader() {
+        const loggedInUser = JSON.parse(sessionStorage.getItem('loggedInUser'));
+        const userActions = document.getElementById('user-actions');
+
+        if (loggedInUser) {
+          userActions.innerHTML = `
+            <div class="dropdown">
+              <a href="#" class="btn btn-outline-primary dropdown-toggle me-2" role="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                Chào, ${loggedInUser.fullname.split(' ').pop()}
+              </a>
+              <ul class="dropdown-menu" aria-labelledby="userDropdown">
+                <li><a class="dropdown-item" href="account.html">Tài khoản của tôi</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="#" id="logoutBtn">Đăng xuất</a></li>
+              </ul>
+            </div>
+            <a href="cart.html" class="btn btn-primary">Giỏ hàng (<span id="cartCount">0</span>)</a>
+          `;
+
+          document.getElementById('logoutBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            sessionStorage.removeItem('loggedInUser');
+            alert('Bạn đã đăng xuất thành công.');
+            window.location.href = 'index.html';
+          });
+        }
+      }
+      setupHeader();
+
+      const searchForm = document.getElementById('searchForm');
+      if (searchForm) {
+        searchForm.addEventListener('submit', function(event) {
+          event.preventDefault();
+          const query = document.getElementById('searchInput').value.trim();
+          if (query) window.location.href = `search-results.html?q=${encodeURIComponent(query)}`;
+        });
+      }
+      const cartItems = JSON.parse(localStorage.getItem('cart')) || [];
+      let totalItems = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+      document.getElementById('cartCount').textContent = totalItems;
+
+      // --- VALIDATE FORM LIÊN HỆ ---
+      const contactForm = document.getElementById('contactForm');
+      if (contactForm) {
+        const contactName = document.getElementById('contactName');
+        const contactPhone = document.getElementById('contactPhone');
+        const contactEmail = document.getElementById('contactEmail');
+        const contactMessage = document.getElementById('contactMessage');
+
+        const validateName = (name) => {
+          const re = /^([A-ZÀ-Ỹ][a-zA-Zà-ỹÀ-Ỹ]*)(\s[A-ZÀ-Ỹ][a-zA-Zà-ỹÀ-Ỹ]*)*$/;
+          return re.test(name.trim());
+        };
+
+        const validatePhone = (phone) => {
+          const re = /^0\d{9}$/;
+          return re.test(phone.replace(/\./g, ''));
+        };
+
+        const validateEmail = (email) => {
+          const re = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+          return re.test(String(email).toLowerCase());
+        };
+
+        const validateMessage = (message) => message.trim() !== '';
+
+        const validateField = (input, validationFn) => {
+          if (validationFn(input.value)) {
+            input.classList.remove('is-invalid');
+            input.classList.add('is-valid');
+            return true;
+          } else {
+            input.classList.remove('is-valid');
+            input.classList.add('is-invalid');
+            return false;
+          }
+        };
+
+        contactName.addEventListener('input', () => validateField(contactName, validateName));
+        contactPhone.addEventListener('input', () => validateField(contactPhone, validatePhone));
+        contactEmail.addEventListener('input', () => validateField(contactEmail, validateEmail));
+        contactMessage.addEventListener('input', () => validateField(contactMessage, validateMessage));
+
+        contactForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+
+          const isNameValid = validateField(contactName, validateName);
+          const isPhoneValid = validateField(contactPhone, validatePhone);
+          const isEmailValid = validateField(contactEmail, validateEmail);
+          const isMessageValid = validateField(contactMessage, validateMessage);
+
+          if (isNameValid && isPhoneValid && isEmailValid && isMessageValid) {
+            alert('Cảm ơn bạn đã liên hệ! Chúng tôi sẽ phản hồi sớm nhất có thể.');
+            contactForm.reset();
+            // Xóa các lớp is-valid
+            contactName.classList.remove('is-valid');
+            contactPhone.classList.remove('is-valid');
+            contactEmail.classList.remove('is-valid');
+            contactMessage.classList.remove('is-valid');
+          }
+        });
+      }
+    });
+  </script>
+</body>
+
+</html>

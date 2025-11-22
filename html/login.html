@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Đăng nhập - ShopBag</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css"><link rel="stylesheet" href="../css/styles.css"></head><body>
+<header class="header">
+  <nav class="navbar navbar-expand-lg navbar-light bg-white">
+    <div class="container">
+      <a class="navbar-brand" href="index.html"><img src="../img/logo.png" alt="Logo" style="height: 40px;"></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Trang chủ</a></li>
+          <li class="nav-item"><a class="nav-link" href="products.html">Sản phẩm</a></li>
+          <li class="nav-item"><a class="nav-link" href="news.html">Tin tức</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">Giới thiệu</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Liên hệ</a></li>
+        </ul>
+        <form id="searchForm" class="d-flex me-2">
+          <input id="searchInput" class="form-control me-2" type="search" placeholder="Tìm kiếm...">
+          <button class="btn btn-outline-secondary" type="submit">Tìm</button>
+        </form>
+        <div id="user-actions" class="d-flex align-items-center">
+          <a href="login.html" class="btn btn-outline-primary me-2">Đăng nhập</a>
+          <a href="cart.html" class="btn btn-primary">Giỏ hàng (<span id="cartCount">0</span>)</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+<main class="container d-flex justify-content-center align-items-center py-5" style="min-height: 80vh;">
+  <div class="col-md-6 col-lg-4">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-4 p-md-5">
+        <h1 class="h3 mb-4 text-center">Đăng nhập</h1>
+        <form id="loginForm">
+          <div class="mb-3">
+            <label for="loginEmail" class="form-label">Email</label>
+            <input type="email" class="form-control" id="loginEmail" required>
+          </div>
+          <div class="mb-3">
+            <label for="loginPassword" class="form-label">Mật khẩu</label>
+            <input type="password" class="form-control" id="loginPassword" required>
+          </div>
+          <div class="d-grid">
+            <button class="btn btn-primary btn-lg" type="submit">Đăng nhập</button>
+          </div>
+        </form>
+        <div id="loginMsg" class="mt-3 text-danger"></div>
+        <hr class="my-4">
+        <p class="text-center">Chưa có tài khoản? <a href="register.html">Đăng ký ngay</a></p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p>© 2025 ShopBag - BTL_WEB_TranTrongAnhHao</p>
+  </div>
+</footer>
+
+<script src="../js/jquery.min.js"></script>
+<script src="../js/bootstrap.bundle.min.js"></script>
+<script src="../js/data.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  function setupHeader() {
+    const loggedInUser = JSON.parse(sessionStorage.getItem('loggedInUser'));
+    const userActions = document.getElementById('user-actions');
+
+    if (loggedInUser) {
+      userActions.innerHTML = `
+        <div class="dropdown">
+          <a href="#" class="btn btn-outline-primary dropdown-toggle me-2" role="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+            Chào, ${loggedInUser.fullname.split(' ').pop()}
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="userDropdown">
+            <li><a class="dropdown-item" href="account.html">Tài khoản của tôi</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#" id="logoutBtn">Đăng xuất</a></li>
+          </ul>
+        </div>
+        <a href="cart.html" class="btn btn-primary">Giỏ hàng (<span id="cartCount">0</span>)</a>
+      `;
+
+      document.getElementById('logoutBtn').addEventListener('click', function(e) {
+        e.preventDefault();
+        sessionStorage.removeItem('loggedInUser');
+        alert('Bạn đã đăng xuất thành công.');
+        window.location.href = 'index.html';
+      });
+    }
+  }
+  setupHeader();
+  // --- Nội dung từ main.js ---
+  const searchForm = document.getElementById('searchForm');
+  if (searchForm) {
+    searchForm.addEventListener('submit', function(event) {
+      event.preventDefault();
+      const query = document.getElementById('searchInput').value.trim();
+      if (query) window.location.href = `search-results.html?q=${encodeURIComponent(query)}`;
+    });
+  }
+  const cartItems = JSON.parse(localStorage.getItem('cart')) || [];
+  let totalItems = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+  document.getElementById('cartCount').textContent = totalItems;
+
+  // --- Nội dung từ login.js ---
+  const loginForm = document.getElementById('loginForm');
+  if(loginForm) {
+    loginForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      const emailInput = document.getElementById('loginEmail');
+      const passwordInput = document.getElementById('loginPassword');
+      const msgEl = document.getElementById('loginMsg');
+
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+
+      const users = JSON.parse(localStorage.getItem('users') || '[]');
+      const foundUser = users.find(user => user.email === email && user.password === password);
+
+      if (foundUser) {
+        // Lưu thông tin người dùng đã đăng nhập vào sessionStorage
+        sessionStorage.setItem('loggedInUser', JSON.stringify(foundUser));
+        alert('Đăng nhập thành công!');
+        window.location.href = 'index.html'; // Chuyển hướng về trang chủ
+      } else {
+        msgEl.textContent = 'Email hoặc mật khẩu không chính xác.';
+        emailInput.classList.add('is-invalid');
+        passwordInput.classList.add('is-invalid');
+      }
+    });
+  }
+});
+</script>
+</body></html>

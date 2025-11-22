@@ -1,0 +1,140 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Giỏ hàng - ShopBag</title><link rel="stylesheet" href="../css/bootstrap.min.css"><link rel="stylesheet" href="../css/styles.css"></head><body><header class="header">
+  <nav class="navbar navbar-expand-lg navbar-light bg-white">
+    <div class="container">
+      <a class="navbar-brand" href="index.html"><img src="../img/logo.png" alt="Logo" style="height: 40px;"></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Trang chủ</a></li>
+          <li class="nav-item"><a class="nav-link" href="products.html">Sản phẩm</a></li>
+          <li class="nav-item"><a class="nav-link" href="news.html">Tin tức</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">Giới thiệu</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Liên hệ</a></li>
+        </ul>
+        <form id="searchForm" class="d-flex me-2">
+          <input id="searchInput" class="form-control me-2" type="search" placeholder="Tìm kiếm...">
+          <button class="btn btn-outline-secondary" type="submit">Tìm</button>
+        </form>
+        <div id="user-actions" class="d-flex align-items-center">
+          <a href="login.html" class="btn btn-outline-primary me-2">Đăng nhập</a>
+          <a href="cart.html" class="btn btn-primary">Giỏ hàng (<span id="cartCount">0</span>)</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+<main class="container py-5">
+  <h1 class="mb-4">Giỏ hàng của bạn</h1>
+  <div class="row">
+    <div class="col-12">
+      <div id="cartArea">
+        <!-- Nội dung giỏ hàng sẽ được chèn vào đây -->
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="footer">
+  <div class="container">
+    <p>© 2025 ShopBag - BTL_WEB_TranTrongAnhHao</p>
+  </div>
+</footer>
+<script src="../js/jquery.min.js"></script>
+<script src="../js/bootstrap.bundle.min.js"></script>
+<script src="../js/data.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  function setupHeader() {
+    const loggedInUser = JSON.parse(sessionStorage.getItem('loggedInUser'));
+    const userActions = document.getElementById('user-actions');
+
+    if (loggedInUser) {
+      userActions.innerHTML = `
+        <div class="dropdown">
+          <a href="#" class="btn btn-outline-primary dropdown-toggle me-2" role="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+            Chào, ${loggedInUser.fullname.split(' ').pop()}
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="userDropdown">
+            <li><a class="dropdown-item" href="account.html">Tài khoản của tôi</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#" id="logoutBtn">Đăng xuất</a></li>
+          </ul>
+        </div>
+        <a href="cart.html" class="btn btn-primary">Giỏ hàng (<span id="cartCount">0</span>)</a>
+      `;
+
+      document.getElementById('logoutBtn').addEventListener('click', function(e) {
+        e.preventDefault();
+        sessionStorage.removeItem('loggedInUser');
+        alert('Bạn đã đăng xuất thành công.');
+        window.location.href = 'index.html';
+      });
+    }
+  }
+  setupHeader();
+  const searchForm = document.getElementById('searchForm');
+  if (searchForm) {
+    searchForm.addEventListener('submit', function(event) {
+      event.preventDefault();
+      const query = document.getElementById('searchInput').value.trim();
+      if (query) window.location.href = `search-results.html?q=${encodeURIComponent(query)}`;
+    });
+  }
+
+  const cartItems = JSON.parse(localStorage.getItem('cart')) || [];
+  const allProducts = JSON.parse(localStorage.getItem('products')) || [];
+  
+  // Cập nhật số lượng trên icon giỏ hàng
+  let totalItemsInCart = 0;
+  cartItems.forEach(item => totalItemsInCart += item.quantity);
+  document.getElementById('cartCount').textContent = totalItemsInCart;
+
+  const cartArea = document.getElementById('cartArea');
+  if (cartItems.length === 0) {
+    cartArea.innerHTML = '<p>Giỏ hàng của bạn đang trống.</p>';
+  } else {
+    let tableHTML = `
+      <table class="table table-hover align-middle">
+        <thead class="table-light">
+          <tr>
+            <th scope="col" colspan="2">Sản phẩm</th>
+            <th scope="col" class="text-center">Số lượng</th>
+            <th scope="col" class="text-end">Giá</th>
+            <th scope="col" class="text-end">Tổng cộng</th>
+          </tr>
+        </thead>
+        <tbody>
+    `;
+    let totalPrice = 0;
+
+    cartItems.forEach(item => {
+      const product = allProducts.find(p => p.id === item.id);
+      if (product) {
+        const subtotal = product.price * item.quantity;
+        totalPrice += subtotal;
+        tableHTML += `
+          <tr>
+            <td style="width: 100px;"><img src="${product.image}" class="img-fluid" alt="${product.title}"></td>
+            <td>${product.title}</td>
+            <td class="text-center">${item.quantity}</td>
+            <td class="text-end">${product.price.toLocaleString('vi-VN')} VND</td>
+            <td class="text-end fw-bold">${subtotal.toLocaleString('vi-VN')} VND</td>
+          </tr>
+        `;
+      }
+    });
+
+    tableHTML += `
+        </tbody>
+      </table>
+      <div class="text-end mt-4">
+        <h3>Tổng số tiền: <span class="text-danger">${totalPrice.toLocaleString('vi-VN')} VND</span></h3>
+        <a class="btn btn-primary mt-2" href="checkout.html">Tiến hành thanh toán</a>
+      </div>
+    `;
+    cartArea.innerHTML = tableHTML;
+  }
+});
+</script>
+</body></html>

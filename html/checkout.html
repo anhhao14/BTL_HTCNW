@@ -1,0 +1,285 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Thanh toán - ShopBag</title><link rel="stylesheet" href="../css/bootstrap.min.css"><link rel="stylesheet" href="../css/styles.css"></head><body><header class="header">
+  <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
+    <div class="container">
+      <a class="navbar-brand" href="index.html"><img src="../img/logo.png" alt="Logo"></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Trang chủ</a></li>
+          <li class="nav-item"><a class="nav-link" href="products.html">Sản phẩm</a></li>
+          <li class="nav-item"><a class="nav-link" href="news.html">Tin tức</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">Giới thiệu</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Liên hệ</a></li>
+        </ul>
+        <form id="searchForm" class="d-flex me-lg-2 mb-2 mb-lg-0">
+          <input id="searchInput" class="form-control" type="search" placeholder="Tìm kiếm...">
+          <button class="btn btn-outline-secondary" type="submit">Tìm</button>
+        </form>
+        <div id="user-actions" class="d-flex align-items-center">
+          <a href="login.html" class="btn btn-outline-primary me-2">Đăng nhập</a>
+          <a href="cart.html" class="btn btn-primary">Giỏ hàng (<span id="cartCount">0</span>)</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+<main class="container py-5">
+  <div class="row">
+    <div class="col-12 text-center mb-5">
+      <h1 class="display-4">Thanh toán</h1>
+      <p class="lead">Vui lòng hoàn tất thông tin để đặt hàng.</p>
+    </div>
+  </div>
+  <div class="row g-5">
+    <!-- Cột thông tin thanh toán -->
+    <div class="col-md-7 col-lg-8">
+      <h4 class="mb-3">Thông tin giao hàng</h4>
+      <form id="checkoutForm" class="needs-validation" novalidate>
+        <div class="row g-3">
+          <div class="col-sm-6">
+            <label for="recipient" class="form-label">Tên người nhận</label>
+            <input type="text" class="form-control" id="recipient" placeholder="Họ và tên" required>
+            <div class="invalid-feedback">
+              Vui lòng nhập tên hợp lệ (viết hoa chữ cái đầu mỗi từ).
+            </div>
+          </div>
+
+          <div class="col-sm-6">
+            <label for="phone" class="form-label">Số điện thoại</label>
+            <input type="tel" class="form-control" id="phone" placeholder="Ví dụ: 0367.452.178" required>
+            <div class="invalid-feedback">
+              Vui lòng nhập số điện thoại Việt Nam hợp lệ (10 chữ số).
+            </div>
+          </div>
+
+          <div class="col-12">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" class="form-control" id="email" placeholder="you@gmail.com" required>
+            <div class="invalid-feedback">
+              Vui lòng nhập địa chỉ email @gmail.com hợp lệ.
+            </div>
+          </div>
+
+          <div class="col-12">
+            <label for="address" class="form-label">Địa chỉ</label>
+            <input type="text" class="form-control" id="address" placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành phố" required>
+            <div class="invalid-feedback">
+              Vui lòng nhập địa chỉ giao hàng.
+            </div>
+          </div>
+        </div>
+
+        <hr class="my-4">
+
+        <h4 class="mb-3">Thanh toán</h4>
+        <div class="row gy-3">
+          <div class="col-12">
+            <label for="paymethod" class="form-label">Phương thức thanh toán</label>
+            <select class="form-select" id="paymethod" required>
+              <option value="cod" selected>Thanh toán khi nhận hàng (COD)</option>
+              <option value="bank">Chuyển khoản ngân hàng</option>
+            </select>
+          </div>
+        </div>
+
+        <hr class="my-4">
+
+        <button class="w-100 btn btn-primary btn-lg" type="submit">Xác nhận và Đặt hàng</button>
+      </form>
+    </div>
+
+    <!-- Cột tóm tắt đơn hàng -->
+    <div class="col-md-5 col-lg-4 order-md-last">
+      <h4 class="d-flex justify-content-between align-items-center mb-3">
+        <span class="text-primary">Đơn hàng của bạn</span>
+        <span id="summaryCartCount" class="badge bg-primary rounded-pill">0</span>
+      </h4>
+      <ul id="orderSummaryList" class="list-group mb-3">
+        <!-- Các sản phẩm trong giỏ hàng sẽ được chèn vào đây -->
+      </ul>
+      <div id="orderTotal" class="card border-0 shadow-sm">
+        <!-- Tổng tiền sẽ được chèn vào đây -->
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="footer">
+  <div class="container">
+    <p>© 2025 ShopBag - BTL_WEB_TranTrongAnhHao</p>
+  </div>
+</footer>
+<script src="../js/jquery.min.js"></script>
+<script src="../js/bootstrap.bundle.min.js"></script>
+<script src="../js/data.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  function setupHeader() {
+    const loggedInUser = JSON.parse(sessionStorage.getItem('loggedInUser'));
+    const userActions = document.getElementById('user-actions');
+
+    if (loggedInUser) {
+      userActions.innerHTML = `
+        <div class="dropdown">
+          <a href="#" class="btn btn-outline-primary dropdown-toggle me-2" role="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+            Chào, ${loggedInUser.fullname.split(' ').pop()}
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="userDropdown">
+            <li><a class="dropdown-item" href="account.html">Tài khoản của tôi</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#" id="logoutBtn">Đăng xuất</a></li>
+          </ul>
+        </div>
+        <a href="cart.html" class="btn btn-primary">Giỏ hàng (<span id="cartCount">0</span>)</a>
+      `;
+
+      document.getElementById('logoutBtn').addEventListener('click', function(e) {
+        e.preventDefault();
+        sessionStorage.removeItem('loggedInUser');
+        alert('Bạn đã đăng xuất thành công.');
+        window.location.href = 'index.html';
+      });
+    }
+  }
+  setupHeader();
+  const cartItems = JSON.parse(localStorage.getItem('cart')) || [];
+  const allProducts = JSON.parse(localStorage.getItem('products')) || [];
+  let totalItemsInCart = 0;
+  cartItems.forEach(item => totalItemsInCart += item.quantity);
+  document.getElementById('cartCount').textContent = totalItemsInCart;
+  document.getElementById('summaryCartCount').textContent = totalItemsInCart;
+
+  const summaryList = document.getElementById('orderSummaryList');
+  const orderTotalContainer = document.getElementById('orderTotal');
+  let totalPrice = 0;
+
+  if (cartItems.length > 0) {
+    cartItems.forEach(item => {
+      const product = allProducts.find(p => p.id === item.id);
+      if (product) {
+        const subtotal = product.price * item.quantity;
+        totalPrice += subtotal;
+        summaryList.innerHTML += `
+          <li class="list-group-item d-flex justify-content-between lh-sm">
+            <div>
+              <h6 class="my-0">${product.title}</h6>
+              <small class="text-muted">Số lượng: ${item.quantity}</small>
+            </div>
+            <span class="text-muted">${subtotal.toLocaleString('vi-VN')} VND</span>
+          </li>
+        `;
+      }
+    });
+
+    orderTotalContainer.innerHTML = `
+      <div class="card-body">
+        <div class="d-flex justify-content-between">
+          <h5 class="card-title">Tổng cộng</h5>
+          <h5 class="card-title text-danger fw-bold">${totalPrice.toLocaleString('vi-VN')} VND</h5>
+        </div>
+      </div>
+    `;
+  } else {
+    summaryList.innerHTML = `<li class="list-group-item">Giỏ hàng của bạn đang trống.</li>`;
+  }
+
+  const checkoutForm = document.getElementById('checkoutForm');
+  const recipientInput = document.getElementById('recipient');
+  const phoneInput = document.getElementById('phone');
+  const emailInput = document.getElementById('email');
+  const addressInput = document.getElementById('address');
+
+  // Tự động điền thông tin nếu người dùng đã đăng nhập
+  const loggedInUser = JSON.parse(sessionStorage.getItem('loggedInUser'));
+  if (loggedInUser) {
+    recipientInput.value = loggedInUser.fullname;
+    phoneInput.value = loggedInUser.phone;
+    emailInput.value = loggedInUser.email;
+    // Có thể thêm trường địa chỉ vào thông tin user để điền tự động ở đây
+  }
+
+  // --- HÀM VALIDATE ---
+  const validateName = (name) => {
+    // Tên người nhận:
+    // - Mỗi từ bắt buộc phải viết hoa chữ cái đầu.
+    // - Các ký tự còn lại trong từ có thể là chữ hoa hoặc thường.
+    // - Ví dụ hợp lệ: "Nguyễn Văn A", "Trần TRỌNG".
+    const re = /^([A-ZÀ-Ỹ][a-zA-Zà-ỹÀ-Ỹ]*)(\s[A-ZÀ-Ỹ][a-zA-Zà-ỹÀ-Ỹ]*)*$/;
+    return re.test(name.trim());
+  };
+
+  const validatePhone = (phone) => {
+    // Số điện thoại việt nam (bắt đầu từ 0, 9 chữ số sau, có thể có dấu .)
+    const re = /^0\d{9}$/;
+    return re.test(phone.replace(/\./g, ''));
+  };
+
+  const validateEmail = (email) => {
+    // Email có dạng: xxx@gmail.com
+    const re = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
+    return re.test(email);
+  };
+
+  const validateField = (input, validationFn) => {
+    if (validationFn(input.value)) {
+      input.classList.remove('is-invalid');
+      input.classList.add('is-valid');
+      return true;
+    } else {
+      input.classList.remove('is-valid');
+      input.classList.add('is-invalid');
+      return false;
+    }
+  };
+
+  // --- THÊM EVENT LISTENERS ĐỂ VALIDATE THEO THỜI GIAN THỰC ---
+  recipientInput.addEventListener('input', () => validateField(recipientInput, validateName));
+  phoneInput.addEventListener('input', () => validateField(phoneInput, validatePhone));
+  emailInput.addEventListener('input', () => validateField(emailInput, validateEmail));
+  addressInput.addEventListener('input', () => validateField(addressInput, (val) => val.trim() !== ''));
+
+  checkoutForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    // Chạy tất cả các hàm validate
+    const isNameValid = validateField(recipientInput, validateName);
+    const isPhoneValid = validateField(phoneInput, validatePhone);
+    const isEmailValid = validateField(emailInput, validateEmail);
+    const isAddressValid = validateField(addressInput, (val) => val.trim() !== '');
+
+    // Nếu một trong các trường không hợp lệ khi submit, dừng lại
+    if (!isNameValid || !isPhoneValid || !isEmailValid || !isAddressValid) {
+      return;
+    }
+
+    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    if (cart.length === 0) {
+      alert('Giỏ hàng trống, không thể đặt hàng.');
+      window.location = 'products.html';
+      return;
+    }
+
+    const orders = JSON.parse(localStorage.getItem('orders') || '[]');
+    const newOrder = {
+      id: 'o' + Date.now(),
+      recipient: recipientInput.value.trim(),
+      phone: phoneInput.value.trim(),
+      email: emailInput.value.trim(),
+      address: addressInput.value.trim(),
+      paymethod: document.getElementById('paymethod').value,
+      items: cart,
+      total: totalPrice,
+      date: new Date().toISOString()
+    };
+
+    orders.push(newOrder);
+    localStorage.setItem('orders', JSON.stringify(orders));
+    localStorage.setItem('cart', JSON.stringify([]));
+    alert('Đặt hàng thành công! Cảm ơn bạn đã mua sắm.');
+    window.location = 'index.html';
+  });
+});
+</script>
+</body>
+</html>

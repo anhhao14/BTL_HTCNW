@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShopBag - Trang chủ</title>
+  <link rel="stylesheet" href="../css/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+<header class="header">
+  <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
+    <div class="container">
+      <a class="navbar-brand" href="index.html"><img src="../img/logo.png" alt="Logo"></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Trang chủ</a></li>
+          <li class="nav-item"><a class="nav-link" href="products.html">Sản phẩm</a></li>
+          <li class="nav-item"><a class="nav-link" href="news.html">Tin tức</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">Giới thiệu</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Liên hệ</a></li>
+        </ul>
+        <form id="searchForm" class="d-flex me-lg-2 mb-2 mb-lg-0">
+          <input id="searchInput" class="form-control" type="search" placeholder="Tìm kiếm...">
+          <button class="btn btn-outline-secondary" type="submit">Tìm</button>
+        </form>
+        <div id="user-actions" class="d-flex align-items-center">
+          <a href="login.html" class="btn btn-outline-primary me-2">Đăng nhập</a>
+          <a href="cart.html" class="btn btn-primary">Giỏ hàng (<span id="cartCount">0</span>)</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+<main>
+  <!-- Hero Section -->
+  <div class="container-fluid bg-light py-5">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-6">
+          <h1 class="display-4 fw-bold">Khẳng định phong cách của bạn</h1>
+          <p class="lead my-3">Khám phá bộ sưu tập túi xách thời thượng, nơi mỗi thiết kế là một tuyên ngôn về sự thanh lịch và cá tính. </p>
+          <a href="products.html" class="btn btn-primary btn-lg">Xem tất cả sản phẩm</a>
+        </div>
+        <div class="col-md-6 mt-4 mt-md-0">
+          <img src="../img/banner1.jpg" alt="banner" class="img-fluid rounded shadow-sm">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Featured Products Section -->
+  <div class="container py-5">
+    <h2 class="text-center mb-5">Sản phẩm nổi bật</h2>
+    <div id="featured" class="row">
+      <!-- Sản phẩm nổi bật sẽ được chèn vào đây -->
+    </div>
+  </div>
+
+  <!-- Why Choose Us Section -->
+  <div class="container-fluid bg-white py-5">
+    <div class="container">
+      <h2 class="text-center mb-5">Vì sao chọn ShopBag?</h2>
+      <div class="row text-center">
+        <div class="col-md-4 mb-4">
+          <h4 class="fw-bold">Chất lượng hàng đầu</h4>
+          <p>Chúng tôi cam kết mang đến những sản phẩm được làm từ chất liệu cao cấp, bền đẹp theo thời gian.</p>
+        </div>
+        <div class="col-md-4 mb-4">
+          <h4 class="fw-bold">Phong cách đa dạng</h4>
+          <p>Từ công sở thanh lịch đến dạo phố năng động, bạn sẽ luôn tìm thấy chiếc túi phù hợp với mình.</p>
+        </div>
+        <div class="col-md-4 mb-4">
+          <h4 class="fw-bold">Dịch vụ tận tâm</h4>
+          <p>Đội ngũ của chúng tôi luôn sẵn sàng hỗ trợ để bạn có trải nghiệm mua sắm tuyệt vời nhất.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- News Section -->
+  <div class="container py-5">
+    <h2 class="text-center mb-5">Tin tức mới nhất</h2>
+    <div id="newsList" class="row">
+      <!-- Tin tức sẽ được chèn vào đây -->
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p>© 2025 ShopBag - BTL_WEB_TranTrongAnhHao</p>
+  </div>
+</footer>
+
+<script src="../js/jquery.min.js"></script>
+<script src="../js/bootstrap.bundle.min.js"></script>
+<script src="../js/data.js"></script>
+<script>
+  // --- SCRIPT CHUNG CHO HEADER ---
+  function setupHeader() {
+    const loggedInUser = JSON.parse(sessionStorage.getItem('loggedInUser'));
+    const userActions = document.getElementById('user-actions');
+
+    if (loggedInUser) {
+      userActions.innerHTML = `
+        <div class="dropdown">
+          <a href="#" class="btn btn-outline-primary dropdown-toggle me-2" role="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+            Chào, ${loggedInUser.fullname.split(' ').pop()}
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="userDropdown">
+            <li><a class="dropdown-item" href="account.html">Tài khoản của tôi</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#" id="logoutBtn">Đăng xuất</a></li>
+          </ul>
+        </div>
+        <a href="cart.html" class="btn btn-primary">Giỏ hàng (<span id="cartCount">0</span>)</a>
+      `;
+
+      document.getElementById('logoutBtn').addEventListener('click', function(e) {
+        e.preventDefault();
+        sessionStorage.removeItem('loggedInUser');
+        alert('Bạn đã đăng xuất thành công.');
+        window.location.href = 'index.html';
+      });
+    }
+  }
+document.addEventListener('DOMContentLoaded', function(){
+  // --- Nội dung từ main.js ---
+  const searchForm = document.getElementById('searchForm');
+  if (searchForm) {
+    searchForm.addEventListener('submit', function(event) {
+      event.preventDefault();
+      const searchInput = document.getElementById('searchInput');
+      const query = searchInput.value.trim();
+      if (query) {
+        window.location.href = `search-results.html?q=${encodeURIComponent(query)}`;
+      }
+    });
+  }
+
+  setupHeader(); // Gọi hàm để kiểm tra và cập nhật header
+
+  // --- Nội dung giả định từ utils.js / scripts.js ---
+  function updateCartCount() {
+    const cartCountSpan = document.getElementById('cartCount');
+    if (cartCountSpan) {
+      const cartItems = JSON.parse(localStorage.getItem('cart')) || [];
+      let totalItems = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+      cartCountSpan.textContent = totalItems;
+    }
+  }
+
+  // --- Nội dung script gốc của trang ---
+  var products = JSON.parse(localStorage.getItem('products')||'[]');
+  var featured = products.slice(0,3);
+  var featuredHtml = '';
+  featured.forEach(function(p){ 
+    featuredHtml += `
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 product-card">
+          <img src="${p.image}" class="card-img-top" alt="${p.title}">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">${p.title}</h5>
+            <p class="card-text">${p.price.toLocaleString('vi-VN')} VND</p>
+            <a href="product-detail.html" class="btn btn-outline-primary mt-auto" onclick="localStorage.setItem('selectedProductId','${p.id}')">Xem chi tiết</a>
+          </div>
+        </div>
+      </div>
+    `; 
+  });
+  document.getElementById('featured').innerHTML = featuredHtml;
+
+  var news = JSON.parse(localStorage.getItem('news')||'[]');
+  var newsHtml = '';
+  news.slice(0, 2).forEach(function(n){ // Chỉ hiển thị 2 tin tức mới nhất
+    const shortContent = n.content.length > 80 ? n.content.substring(0, 80) + '...' : n.content;
+    newsHtml += `
+      <div class="col-md-6 mb-4">
+        <div class="card h-100 news-card">
+          <img src="${n.image || 'https://via.placeholder.com/400x250'}" class="card-img-top" alt="${n.title}">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">${n.title}</h5>
+            <p class="card-text text-muted"><small>${n.date}</small></p>
+            <p class="card-text">${shortContent}</p>
+            <a href="news-detail.html" class="btn btn-outline-secondary mt-auto" onclick="localStorage.setItem('selectedNewsId','${n.id}')">Đọc thêm</a>
+          </div>
+        </div>
+      </div>
+    `;
+  });
+  document.getElementById('newsList').innerHTML = newsHtml;
+  updateCartCount();
+});
+</script>
+</body>
+</html>

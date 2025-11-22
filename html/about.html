@@ -1,0 +1,142 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Giới thiệu - ShopBag</title><link rel="stylesheet" href="../css/bootstrap.min.css"><link rel="stylesheet" href="../css/styles.css"></head><body><header class="header">
+  <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
+    <div class="container">
+      <a class="navbar-brand" href="index.html"><img src="../img/logo.png" alt="Logo"></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Trang chủ</a></li>
+          <li class="nav-item"><a class="nav-link" href="products.html">Sản phẩm</a></li>
+          <li class="nav-item"><a class="nav-link" href="news.html">Tin tức</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">Giới thiệu</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Liên hệ</a></li>
+        </ul>
+        <form id="searchForm" class="d-flex me-lg-2 mb-2 mb-lg-0">
+          <input id="searchInput" class="form-control" type="search" placeholder="Tìm kiếm...">
+          <button class="btn btn-outline-secondary" type="submit">Tìm</button>
+        </form>
+        <div id="user-actions" class="d-flex align-items-center">
+          <a href="login.html" class="btn btn-outline-primary me-2">Đăng nhập</a>
+          <a href="cart.html" class="btn btn-primary">Giỏ hàng (<span id="cartCount">0</span>)</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+<main class="container py-5">
+  <div class="row">
+    <div class="col-12 text-center mb-5">
+      <h1 class="display-4">Về ShopBag</h1>
+      <p class="lead">Hành trình và sứ mệnh của chúng tôi.</p>
+    </div>
+  </div>
+
+  <div class="row align-items-center">
+    <div class="col-md-6 mb-4">
+      <img src="../img/about.jpg" class="img-fluid rounded" alt="Về chúng tôi">
+    </div>
+    <div class="col-md-6 mb-4">
+      <h2>Câu chuyện của ShopBag</h2>
+      <p class="text-secondary">ShopBag được thành lập với niềm đam mê mang đến những chiếc túi xách không chỉ đẹp về mẫu mã mà còn vượt trội về chất lượng. Chúng tôi tin rằng một chiếc túi xách phù hợp có thể tôn lên phong cách và sự tự tin của mỗi người.</p>
+      <p class="text-secondary">Sứ mệnh của chúng tôi là trở thành người bạn đồng hành đáng tin cậy trên hành trình khẳng định dấu ấn cá nhân của khách hàng.</p>
+    </div>
+  </div>
+
+  <!-- Our Values Section -->
+  <div class="row text-center mt-5 py-5 bg-light rounded">
+    <div class="col-12 mb-4">
+      <h2>Giá trị của chúng tôi</h2>
+    </div>
+    <div class="col-md-4">
+      <div class="p-3">
+        <h4 class="fw-bold">Chất lượng</h4>
+        <p class="text-secondary">Cam kết sản phẩm đạt tiêu chuẩn cao nhất về chất liệu và độ bền.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="p-3">
+        <h4 class="fw-bold">Sáng tạo</h4>
+        <p class="text-secondary">Luôn cập nhật xu hướng và mang đến những thiết kế độc đáo, thời thượng.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="p-3">
+        <h4 class="fw-bold">Tận tâm</h4>
+        <p class="text-secondary">Lấy khách hàng làm trung tâm cho mọi hoạt động và dịch vụ.</p>
+      </div>
+    </div>
+  </div>
+
+
+
+  <div class="row justify-content-center">
+    <div class="col-md-4 mb-4">
+      <div class="card text-center h-100 shadow-sm border-0">
+        <div class="card-body">
+          <h5 class="card-title fw-bold">Trần Trọng Anh Hào</h5>
+          <p class="card-text text-primary">Sinh viên thực hiện</p>
+          <p class="card-text text-secondary">MSV: 22674941</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="footer">
+  <div class="container">
+    <p>© 2025 ShopBag - BTL_WEB_TranTrongAnhHao</p>
+  </div>
+</footer>
+<script src="../js/jquery.min.js"></script>
+<script src="../js/bootstrap.bundle.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  function setupHeader() {
+    const loggedInUser = JSON.parse(sessionStorage.getItem('loggedInUser'));
+    const userActions = document.getElementById('user-actions');
+
+    if (loggedInUser) {
+      userActions.innerHTML = `
+        <div class="dropdown">
+          <a href="#" class="btn btn-outline-primary dropdown-toggle me-2" role="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+            Chào, ${loggedInUser.fullname.split(' ').pop()}
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="userDropdown">
+            <li><a class="dropdown-item" href="account.html">Tài khoản của tôi</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#" id="logoutBtn">Đăng xuất</a></li>
+          </ul>
+        </div>
+        <a href="cart.html" class="btn btn-primary">Giỏ hàng (<span id="cartCount">0</span>)</a>
+      `;
+
+      document.getElementById('logoutBtn').addEventListener('click', function(e) {
+        e.preventDefault();
+        sessionStorage.removeItem('loggedInUser');
+        alert('Bạn đã đăng xuất thành công.');
+        window.location.href = 'index.html';
+      });
+    }
+  }
+  setupHeader();
+
+  const searchForm = document.getElementById('searchForm');
+  if (searchForm) {
+    searchForm.addEventListener('submit', function(event) {
+      event.preventDefault();
+      const searchInput = document.getElementById('searchInput');
+      const query = searchInput.value.trim();
+
+      if (query) {
+        window.location.href = `search-results.html?q=${encodeURIComponent(query)}`;
+      }
+    });
+  }
+
+  const cartItems = JSON.parse(localStorage.getItem('cart')) || [];
+  let totalItems = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+  document.getElementById('cartCount').textContent = totalItems;
+});
+</script>
+</body></html>

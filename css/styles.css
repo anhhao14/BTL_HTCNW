@@ -1,0 +1,13 @@
+
+/* styles.css - external stylesheet shared across pages */
+body{font-family:Inter, Arial, sans-serif;background:#fafafa;color:#222;margin:0}
+.navbar-brand img{height:50px}
+.site-hero{padding:30px 0;background:linear-gradient(90deg,#fff,#fff)}
+.card-product img{width:100%;height:220px;object-fit:cover;border-radius:6px}
+.product-card{border:1px solid #eee}
+.product-card .card-img-top, .news-card .card-img-top {
+  height: 220px;
+  object-fit: cover;
+}
+@media (max-width:900px){ .product-card{width:100%} }
+footer{padding:20px 0;background:#fff;border-top:1px solid #eee;margin-top:30px;text-align:center}
